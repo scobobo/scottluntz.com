@@ -553,6 +553,17 @@
     #tip { transition: none; }
   }
   [data-tip] { cursor: crosshair; }
+  /* A wider page on large screens. The 1180px frame and 68ch measure left
+     the text column tight on a desktop monitor. Screen only, so printing
+     keeps its layout. */
+  @media screen and (min-width: 1040px) {
+    :root { --measure: 100ch; }
+    .wrap { max-width: 1400px; grid-template-columns: 190px minmax(0, 1fr); gap: 2.5rem; }
+    .sheet { padding-inline: clamp(2rem, 3.6vw, 4.25rem); }
+    .deck { max-width: 64ch; }
+    figcaption { max-width: 100ch; }
+    .tier p, .tier ul { max-width: 84ch; }
+  }
 
     @media print {
       body { background: #fff; }
